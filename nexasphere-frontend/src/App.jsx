@@ -33,7 +33,7 @@ function App() {
       setDepartments(departmentResponse.data);
     } catch (err) {
       setError(
-        "Backend connection failed. Spring Boot running lo undho check cheyyi."
+        "Directory unavailable. Check your connection and reload to try again."
       );
     } finally {
       setLoading(false);
@@ -94,7 +94,7 @@ function App() {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-          "Employee save failed. Backend logs check cheyyi."
+          "Could not save the employee. Check the details and try again."
       );
     }
   }
@@ -115,7 +115,7 @@ function App() {
   }
 
   async function handleDelete(id) {
-    if (!window.confirm("Ee employee ni delete cheyyala?")) {
+    if (!window.confirm("Delete this employee record?")) {
       return;
     }
 
