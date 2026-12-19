@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API = "http://localhost:8080/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
 
 function App() {
   const [employees, setEmployees] = useState([]);
@@ -186,7 +186,7 @@ function App() {
           </div>
         </section>
 
-        {error && <div className="error-message">{error}</div>}
+        {error && <div role="alert" className="error-message">{error}</div>}
 
         <section className="content-grid">
           <div className="panel form-panel">
@@ -280,21 +280,21 @@ function App() {
             </div>
 
             {loading ? (
-              <p className="empty-state">Loading employees...</p>
+              <p role="status" className="empty-state">Loading employees...</p>
             ) : employees.length === 0 ? (
               <p className="empty-state">
                 No employees found. Add your first employee.
               </p>
             ) : (
-              <div className="table-wrapper">
+              <div className="table-wrapper" tabIndex={0} role="region" aria-label="Employee directory">
                 <table>
                   <thead>
                     <tr>
-                      <th>Employee</th>
-                      <th>Email</th>
-                      <th>Salary</th>
-                      <th>Department</th>
-                      <th>Actions</th>
+                      <th scope="col">Employee</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">Salary</th>
+                      <th scope="col">Department</th>
+                      <th scope="col">Actions</th>
                     </tr>
                   </thead>
 
@@ -319,12 +319,14 @@ function App() {
                         <td>
                           <div className="actions">
                             <button
+                              aria-label={`Edit ${employee.employeeName}`}
                               className="edit-button"
                               onClick={() => handleEdit(employee)}
                             >
                               Edit
                             </button>
                             <button
+                              aria-label={`Delete ${employee.employeeName}`}
                               className="delete-button"
                               onClick={() =>
                                 handleDelete(employee.employeeId)
